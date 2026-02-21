@@ -1,14 +1,20 @@
-# Mint Money — Landing (Starter)
+<div align="center">
+<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+</div>
 
-This repo is a minimal Vite + React + Tailwind starter for the Mint Money landing page.
+# Run and deploy your AI Studio app
 
-Quick start:
+This contains everything you need to run your app locally.
 
-```bash
-npm install
-npm run dev
-```
+View your app in AI Studio: https://ai.studio/apps/14b06f14-8ece-415e-ba45-ba2116c33657
 
-Next steps:
-- Replace placeholder content and add real images
-- Add auth, back-end APIs, and payment integration for production
+## Run Locally
+
+**Prerequisites:**  Node.js
+
+
+1. Install dependencies:
+   `npm install`
+2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
+3. Run the app:
+   `npm run dev`
