@@ -11,6 +11,7 @@ import {
   Star,
   BarChart3
 } from 'lucide-react';
+import KiwiIcon from './KiwiIcon';
 
 export default function LandingPage({ onAuth, onHowItWorks }: { onAuth: (mode: 'signin' | 'signup') => void, onHowItWorks: () => void }) {
   return (
@@ -19,9 +20,7 @@ export default function LandingPage({ onAuth, onHowItWorks }: { onAuth: (mode: '
       <nav className="fixed top-0 w-full bg-white/80 backdrop-blur-md border-b border-mint-dark/5 z-50">
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-mint-orange rounded-lg flex items-center justify-center shadow-lg shadow-mint-orange/20">
-              <span className="text-white font-bold text-xl">M</span>
-            </div>
+            <KiwiIcon className="w-6 h-6 text-mint-orange" />
             <span className="font-bold text-xl tracking-tight">Mint Money</span>
           </div>
           <div className="flex items-center gap-6">
@@ -47,7 +46,7 @@ export default function LandingPage({ onAuth, onHowItWorks }: { onAuth: (mode: '
               <span className="text-mint-orange">Hire with Confidence.</span>
             </h1>
             <p className="text-xl text-mint-dark/70 max-w-2xl mx-auto mb-10 leading-relaxed">
-              Location-based GIG marketplace with secure escrow payments, 
+              Location-based GIG marketplace with secure UPI Mandate payments, 
               verified work completion, and transparent ratings.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -70,7 +69,7 @@ export default function LandingPage({ onAuth, onHowItWorks }: { onAuth: (mode: '
               <div className="w-12 h-12 bg-mint-blue text-mint-dark rounded-xl flex items-center justify-center border border-mint-dark">
                 <Lock className="w-6 h-6" />
               </div>
-              <h3 className="text-xl font-bold">Escrow Secured</h3>
+              <h3 className="text-xl font-bold">UPI Mandate Secured</h3>
               <p className="text-mint-dark/60 leading-relaxed">
                 Provider funds are locked before work starts. Payments are released only after verification.
               </p>
@@ -118,8 +117,11 @@ export default function LandingPage({ onAuth, onHowItWorks }: { onAuth: (mode: '
               <p className="text-mint-cream/70 text-lg mb-8">
                 Our role-restricted rating system ensures fair reviews. Workers rate providers, and providers rate workers—privately and securely.
               </p>
-              <button className="bg-mint-orange text-white px-8 py-4 rounded-2xl font-bold hover:opacity-90 transition-all">
-                Learn about our Escrow
+              <button 
+                onClick={() => window.open('https://www.npci.org.in/product/autopay', '_blank')}
+                className="bg-mint-orange text-white px-8 py-4 rounded-2xl font-bold hover:opacity-90 transition-all"
+              >
+                Learn about our UPI Mandate
               </button>
             </div>
             <div className="absolute top-0 right-0 w-1/2 h-full hidden lg:block">

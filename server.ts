@@ -16,8 +16,8 @@ async function startServer() {
     res.json({ status: "ok", timestamp: new Date().toISOString() });
   });
 
-  // Escrow Logic (Server-side to protect keys and ensure transaction integrity)
-  app.post("/api/escrow/release", async (req, res) => {
+  // UPI Mandate Logic (Server-side to protect keys and ensure transaction integrity)
+  app.post("/api/upi-mandate/release", async (req, res) => {
     // This would use the Supabase Service Role key to perform sensitive operations
     // 1. Verify gig completion
     // 2. Deduct commission

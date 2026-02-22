@@ -6,7 +6,7 @@ CREATE TYPE user_role AS ENUM ('worker', 'provider', 'verifier', 'admin');
 CREATE TYPE pay_type AS ENUM ('hourly', 'daily');
 CREATE TYPE gig_status AS ENUM ('open', 'in_progress', 'completed', 'cancelled', 'disputed');
 CREATE TYPE application_status AS ENUM ('pending', 'hired', 'rejected');
-CREATE TYPE transaction_type AS ENUM ('credit', 'debit', 'escrow_lock', 'escrow_release', 'commission');
+CREATE TYPE transaction_type AS ENUM ('credit', 'debit', 'upi_mandate_lock', 'upi_mandate_release', 'commission');
 
 -- 2. Profiles Table
 CREATE TABLE profiles (
@@ -40,7 +40,7 @@ CREATE TABLE gigs (
     start_time TIMESTAMPTZ NOT NULL,
     end_time TIMESTAMPTZ NOT NULL,
     status gig_status DEFAULT 'open',
-    escrow_funded BOOLEAN DEFAULT FALSE,
+    upi_mandate_funded BOOLEAN DEFAULT FALSE,
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
@@ -58,7 +58,7 @@ CREATE TABLE applications (
 CREATE TABLE wallets (
     user_id UUID REFERENCES profiles(id) PRIMARY KEY,
     balance NUMERIC(12,2) DEFAULT 0,
-    escrow_balance NUMERIC(12,2) DEFAULT 0,
+    upi_mandate_balance NUMERIC(12,2) DEFAULT 0,
     updated_at TIMESTAMPTZ DEFAULT NOW()
 );
 

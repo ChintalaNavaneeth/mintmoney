@@ -42,7 +42,7 @@ CREATE TABLE IF NOT EXISTS public.gigs (
   start_time TIMESTAMP WITH TIME ZONE,
   end_time TIMESTAMP WITH TIME ZONE,
   status TEXT DEFAULT 'open' CHECK (status IN ('open', 'in_progress', 'completed', 'cancelled', 'disputed')),
-  escrow_funded BOOLEAN DEFAULT false,
+  upi_mandate_funded BOOLEAN DEFAULT false,
   created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
 );
 

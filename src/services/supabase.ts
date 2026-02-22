@@ -39,6 +39,6 @@ export type Gig = {
   start_time: string;
   end_time: string;
   status: 'open' | 'in_progress' | 'completed' | 'cancelled' | 'disputed';
-  escrow_funded: boolean;
+  upi_mandate_funded: boolean;
   created_at: string;
 };

@@ -390,7 +390,7 @@ export default function WorkerDashboard() {
                             }`}>
                             {gig.appStatus}
                           </div>
-                          <div className="font-bold text-mint-orange mt-1">₹{gig.budget}</div>
+                          <div className="font-bold text-mint-orange mt-1">₹{Math.floor(gig.budget / gig.required_workers)}</div>
                         </div>
                       </div>
                     </div>
@@ -490,7 +490,7 @@ function GigItem({ gig, isFavorite, hasApplied, onToggleFavorite, onApply }: any
       </div>
       <div className="flex items-center gap-4">
         <div className="text-right mr-2">
-          <div className="font-bold text-mint-dark text-lg">₹{gig.budget}</div>
+          <div className="font-bold text-mint-dark text-lg">₹{Math.floor(gig.budget / gig.required_workers)}</div>
         </div>
 
         <div className="flex items-center gap-2">

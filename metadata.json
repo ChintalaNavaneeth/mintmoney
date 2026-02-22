@@ -1,6 +1,6 @@
 {
   "name": "Mint Money",
-  "description": "A location-based gig marketplace with secure escrow payments, verified work completion, and transparent ratings.",
+  "description": "A location-based gig marketplace with secure UPI Mandate payments, verified work completion, and transparent ratings.",
   "requestFramePermissions": [
     "geolocation"
   ]
